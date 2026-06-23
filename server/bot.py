@@ -27,7 +27,8 @@ from pipecat.pipeline.worker import PipelineParams, PipelineWorker
 from pipecat.runner.types import RunnerArguments
 from pipecat.runner.utils import create_transport
 from pipecat.services.deepgram.stt import DeepgramSTTService
-from pipecat.transports.base_transport import BaseTransport, TransportParams
+from pipecat.transports.base_transport import BaseTransport
+from pipecat.transports.daily.transport import DailyParams
 from pipecat.workers.runner import WorkerRunner
 
 load_dotenv(override=True)
@@ -88,7 +89,7 @@ async def bot(runner_args: RunnerArguments):
 
     transport_params = {
         # No audio_out needed — the bot never speaks, it only listens.
-        "daily": lambda: TransportParams(
+        "daily": lambda: DailyParams(
             audio_in_enabled=True,
             audio_out_enabled=False,
         ),
